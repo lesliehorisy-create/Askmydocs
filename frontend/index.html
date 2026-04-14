@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AskMyDocs - AI 知识助手</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+    <header class="topbar reveal">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-text">AskMyDocs</span>
+      </div>
+      <nav class="topnav">
+        <a href="#features">能力</a>
+        <a href="#demo">体验</a>
+        <a href="#api">API</a>
+      </nav>
+      <button class="ghost-btn" id="themeToggle" type="button">切换氛围</button>
+    </header>
+
+    <main class="container">
+      <section class="hero reveal">
+        <p class="hero-kicker">企业级 RAG 原型</p>
+        <h1>你的私有文档，变成可对话的 AI 知识库</h1>
+        <p class="hero-desc">
+          上传 PDF / Markdown / TXT，自动切块、向量化、检索增强生成，支持多轮上下文、来源引用、语音输入与播放。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#demo">立即体验</a>
+          <a class="secondary-btn" href="http://localhost:8000/docs" target="_blank" rel="noreferrer">查看 Swagger</a>
+        </div>
+      </section>
+
+      <section class="panel reveal" id="features">
+        <h2>核心能力</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>私有知识库隔离</h3>
+            <p>每个知识库独立 Chroma Collection，按用户维度鉴权与隔离。</p>
+          </article>
+          <article class="card">
+            <h3>异步文档处理</h3>
+            <p>上传即返回 document_id，后台任务完成提取、切块、Embedding 入库。</p>
+          </article>
+          <article class="card">
+            <h3>SSE 流式问答</h3>
+            <p>对话接口支持流式输出，附带来源片段与可回溯检索日志。</p>
+          </article>
+          <article class="card">
+            <h3>语音交互</h3>
+            <p>前端录音可转文字，回答可合成语音播放，满足语音场景。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace reveal" id="demo">
+        <aside class="sidebar">
+          <h2>知识库</h2>
+          <ul id="kbList" class="kb-list"></ul>
+          <form id="kbForm" class="inline-form">
+            <input id="kbName" type="text" placeholder="新知识库名称" required />
+            <button type="submit">创建</button>
+          </form>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <h2>问答对话</h2>
+            <span id="sessionHint">选择知识库后自动创建会话</span>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+          <div class="chat-tools">
+            <label class="upload-btn">
+              上传文档
+              <input id="docInput" type="file" accept=".pdf,.md,.txt" hidden />
+            </label>
+            <button id="voiceBtn" type="button" class="ghost-btn small">语音识别</button>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input id="questionInput" type="text" placeholder="请输入问题，例如：文档里关于限流是怎么设计的？" required />
+            <button type="submit">发送</button>
+          </form>
+        </section>
+      </section>
+
+      <section class="panel reveal" id="api">
+        <h2>连接配置</h2>
+        <div class="config-grid">
+          <label>
+            API Base URL
+            <input id="baseUrlInput" type="text" value="http://localhost:8000" />
+          </label>
+          <label>
+            JWT Token
+            <input id="tokenInput" type="password" placeholder="粘贴 Bearer Token（可选）" />
+          </label>
+          <label>
+            API Key
+            <input id="apiKeyInput" type="password" placeholder="粘贴 sk-xxx（可选）" />
+          </label>
+          <button id="saveConfigBtn" type="button">保存到浏览器</button>
+        </div>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="msg">
+        <header>
+          <strong class="role"></strong>
+          <time class="time"></time>
+        </header>
+        <p class="content"></p>
+        <ul class="sources"></ul>
+      </article>
+    </template>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
